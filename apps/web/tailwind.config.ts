@@ -9,12 +9,12 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          orange: "#FF5500",
-          orangeLight: "#FF6B1A",
-          orangeDark: "#CC4400",
-          bgDark: "#0d0c0b",
-          cardDark: "#161413",
-          borderDark: "#282320",
+          red: "#FF2E4C",
+          redLight: "#FF4D66",
+          redDark: "#D91432",
+          bgDark: "#0d0b0c",
+          cardDark: "#151214",
+          borderDark: "#261e22",
         },
       },
       fontFamily: {

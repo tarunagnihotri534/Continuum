@@ -6,7 +6,7 @@ export default function ArchitectureSection() {
   return (
     <section id="architecture" className="py-20 px-4 max-w-6xl mx-auto border-t border-zinc-800/60">
       <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
-        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#FF5500]">
+        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#FF2E4C]">
           RECOVERY MECHANICS
         </span>
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-zinc-100">
@@ -45,8 +45,8 @@ export default function ArchitectureSection() {
         </div>
 
         {/* With RecoverPoint */}
-        <div className="p-6 rounded-xl bg-[#141312] border border-[#FF5500]/30 space-y-4 shadow-xl">
-          <div className="flex items-center gap-2 text-[#FF5500] font-bold font-mono text-xs uppercase">
+        <div className="p-6 rounded-xl bg-[#151113] border border-[#FF2E4C]/30 space-y-4 shadow-xl">
+          <div className="flex items-center gap-2 text-[#FF2E4C] font-bold font-mono text-xs uppercase">
             <Icons.CheckCircle2 size={14} />
             <span>With RecoverPoint (Checkpointed Resumption)</span>
           </div>
@@ -60,11 +60,11 @@ export default function ArchitectureSection() {
               <span>Step 2: Workspace Indexing</span>
               <span className="text-emerald-400 font-bold">✓ Checkpoint #2</span>
             </div>
-            <div className="p-2.5 rounded bg-[#1f1510] border border-[#FF5500]/40 flex items-center justify-between text-[#FF5500] font-bold">
+            <div className="p-2.5 rounded bg-[#201115] border border-[#FF2E4C]/40 flex items-center justify-between text-[#FF2E4C] font-bold">
               <span>Step 3: Resumed Execution</span>
               <span className="text-cyan-400">🔄 Restored from #2</span>
             </div>
-            <div className="p-3 rounded bg-[#FF5500]/10 border border-[#FF5500]/30 text-[#FF5500] text-xs leading-relaxed">
+            <div className="p-3 rounded bg-[#FF2E4C]/10 border border-[#FF2E4C]/30 text-[#FF2E4C] text-xs leading-relaxed">
               <strong>Outcome:</strong> Restores state from Checkpoint #2 in 0.6s ➔ Bypasses Steps 1 &amp; 2 ➔ 0 duplicate tokens spent.
             </div>
           </div>

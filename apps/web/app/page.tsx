@@ -95,7 +95,7 @@ export default function HomePage() {
       : null;
 
   return (
-    <div className="min-h-screen bg-[#0b0b0d] text-zinc-100 font-sans overflow-x-hidden selection:bg-[#FF5500] selection:text-white">
+    <div className="min-h-screen bg-[#0b0a0c] text-zinc-100 font-sans overflow-x-hidden selection:bg-[#FF2E4C] selection:text-white">
       {/* ── Floating Capsule Navbar ──────────────────────────────────── */}
       <LandingNavbar />
 
@@ -111,7 +111,7 @@ export default function HomePage() {
       {/* ── Embedded Interactive Console Section ────────────────────── */}
       <section id="console" className="py-20 px-4 max-w-6xl mx-auto border-t border-zinc-800/60 scroll-mt-20">
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#FF5500]">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#FF2E4C]">
             INTERACTIVE SIMULATOR
           </span>
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-zinc-100">

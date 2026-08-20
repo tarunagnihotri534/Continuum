@@ -28,7 +28,7 @@ export default function FAQSection() {
   return (
     <section id="faq" className="py-20 px-4 max-w-4xl mx-auto border-t border-zinc-800/60">
       <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
-        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#FF5500]">
+        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#FF2E4C]">
           FREQUENTLY ASKED QUESTIONS
         </span>
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-zinc-100">
@@ -42,7 +42,7 @@ export default function FAQSection() {
           return (
             <div
               key={idx}
-              className="rounded-xl bg-[#121110] border border-zinc-800/80 overflow-hidden transition"
+              className="rounded-xl bg-[#141012] border border-[#281c20] overflow-hidden transition"
             >
               <button
                 onClick={() => setOpenIdx(isOpen ? null : idx)}
@@ -51,7 +51,7 @@ export default function FAQSection() {
                 <span>{faq.q}</span>
                 <Icons.ChevronDown
                   size={14}
-                  className={`text-zinc-500 transition-transform ${isOpen ? "rotate-180 text-[#FF5500]" : ""}`}
+                  className={`text-zinc-500 transition-transform ${isOpen ? "rotate-180 text-[#FF2E4C]" : ""}`}
                 />
               </button>
               {isOpen && (
