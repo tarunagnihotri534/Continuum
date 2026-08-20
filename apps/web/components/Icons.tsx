@@ -6,12 +6,11 @@ export interface IconProps extends React.SVGProps<SVGSVGElement> {
 }
 
 export const Icons = {
-  Logo: ({ className, size = 16, ...props }: IconProps) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
-      <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-      <path d="M3 3v5h5" />
-      <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-      <path d="M16 21h5v-5" />
+  Logo: ({ className = "", size = 16, ...props }: IconProps) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+      <path d="M 12,4 A 8,8 0 1,1 5,14" />
+      <polygon points="12,2 14.5,6 9.5,6" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none" />
     </svg>
   ),
   Play: ({ className, size = 16, ...props }: IconProps) => (

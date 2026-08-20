@@ -1,12 +1,20 @@
-# RecoverPoint
+<p align="center">
+  <img src="assets/logo.svg" width="128" height="128" alt="RecoverPoint Logo" />
+</p>
 
-> **Deterministic State Checkpointing & Failure Recovery Engine for Autonomous LLM Agents.**
+<h1 align="center">RecoverPoint</h1>
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue.svg?style=flat-square)](https://www.typescriptlang.org/)
-[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-green.svg?style=flat-square)](https://nodejs.org/)
-[![pnpm](https://img.shields.io/badge/pnpm-monorepo-orange.svg?style=flat-square)](https://pnpm.io/)
-[![Next.js](https://img.shields.io/badge/Next.js-14.2-black.svg?style=flat-square)](https://nextjs.org/)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+<p align="center">
+  <strong>Deterministic State Checkpointing &amp; Failure Recovery Engine for Autonomous LLM Agents</strong>
+</p>
+
+<p align="center">
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.4-blue.svg?style=flat-square" alt="TypeScript" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-%3E%3D18.0.0-green.svg?style=flat-square" alt="Node.js" /></a>
+  <a href="https://pnpm.io/"><img src="https://img.shields.io/badge/pnpm-monorepo-orange.svg?style=flat-square" alt="pnpm" /></a>
+  <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-14.2-black.svg?style=flat-square" alt="Next.js" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="License" /></a>
+</p>
 
 RecoverPoint is an enterprise-grade checkpointing and time-travel recovery framework designed for multi-stage LLM agent pipelines. When an agent experiences an API rate-limit, network timeout, or unhandled runtime exception mid-execution, **RecoverPoint restores the agent's memory state from the last healthy SQLite checkpoint**—bypassing redundant step re-computations and saving up to **70%+ in token costs and execution latency**.
 
