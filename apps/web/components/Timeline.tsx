@@ -1,106 +1,123 @@
 "use client";
 
 import type { AgentCheckpoint } from "@recoverpoint/core";
+import { AGENT_STEPS, TOTAL_STEPS } from "@/lib/steps";
+import { Icons } from "./Icons";
 
 interface TimelineProps {
   checkpoints: AgentCheckpoint[];
   selectedStep: number | null;
   onSelect: (stepNumber: number) => void;
+  isRunning?: boolean;
 }
 
-const TOTAL_STEPS = 7;
-
-export default function Timeline({ checkpoints, selectedStep, onSelect }: TimelineProps) {
-  if (checkpoints.length === 0) {
-    return (
-      <div className="flex items-center justify-center py-6 border border-dashed border-zinc-800 bg-[#17191f]/20 rounded-sm">
-        <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-widest">
-          [NO_CHECKPOINT_DATA_FOR_SESSION]
-        </span>
-      </div>
-    );
-  }
-
+export default function Timeline({
+  checkpoints,
+  selectedStep,
+  onSelect,
+  isRunning,
+}: TimelineProps) {
   const steps = Array.from({ length: TOTAL_STEPS }, (_, i) => i + 1);
 
   return (
-    <div className="grid grid-cols-7 gap-2">
-      {steps.map((stepNum) => {
-        const cp = checkpoints.find((c) => c.stepNumber === stepNum);
-        const hasCheckpoint = !!cp;
-        const isSelected = selectedStep === stepNum;
+    <div className="w-full bg-[#101216] border border-zinc-800/80 rounded-xl p-4 select-none">
+      <div className="flex items-center justify-between mb-3 px-1">
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-semibold text-zinc-200">Pipeline Stages</span>
+          <span className="text-xs text-zinc-500">• Step {selectedStep || (checkpoints.length > 0 ? checkpoints[checkpoints.length - 1].stepNumber : 1)} of 7</span>
+        </div>
+        <span className="text-xs text-zinc-500 font-mono">
+          {checkpoints.length} Checkpoints Saved
+        </span>
+      </div>
 
-        let status: "pending" | "running" | "failed" | "recovered" = "pending";
-        if (cp) {
-          if (cp.status === "in_progress") {
+      {/* Pipeline track */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2">
+        {steps.map((stepNum) => {
+          const meta = AGENT_STEPS[stepNum - 1];
+          const cp = checkpoints.find((c) => c.stepNumber === stepNum);
+          const hasCheckpoint = !!cp;
+          const isSelected = selectedStep === stepNum;
+
+          let status: "pending" | "running" | "crashed" | "completed" = "pending";
+          if (cp) {
+            if (cp.status === "in_progress") {
+              status = "running";
+            } else if (cp.status === "crashed") {
+              status = "crashed";
+            } else {
+              status = "completed";
+            }
+          } else if (isRunning && selectedStep === stepNum) {
             status = "running";
-          } else if (cp.status === "crashed") {
-            status = "failed";
-          } else {
-            status = "recovered";
           }
-        }
 
-        const statusConfig = {
-          pending: {
-            borderLeft: "border-l-zinc-700/50",
-            bg: "bg-zinc-900/10",
-            text: "text-zinc-500",
-            border: "border-zinc-800/60",
-            label: "PENDING",
-          },
-          running: {
-            borderLeft: "border-l-cyan-500",
-            bg: "bg-cyan-950/10 animate-pulse",
-            text: "text-cyan-400",
-            border: "border-zinc-800",
-            label: "RUNNING",
-          },
-          failed: {
-            borderLeft: "border-l-red-500",
-            bg: "bg-red-950/10",
-            text: "text-red-500",
-            border: "border-zinc-800",
-            label: "FAILED",
-          },
-          recovered: {
-            borderLeft: "border-l-emerald-500",
-            bg: "bg-[#17191f]",
-            text: "text-emerald-400",
-            border: "border-zinc-800",
-            label: "RECOVERED",
-          },
-        };
+          const config = {
+            pending: {
+              border: "border-zinc-800/60 bg-zinc-900/30 text-zinc-500",
+              dot: "bg-zinc-700",
+              label: "Pending",
+              icon: <span className="text-xs font-mono text-zinc-600">0{stepNum}</span>,
+            },
+            running: {
+              border: "border-cyan-500/60 bg-cyan-950/20 text-cyan-300 shadow-md shadow-cyan-500/10",
+              dot: "bg-cyan-400 animate-ping",
+              label: "Running",
+              icon: <Icons.RefreshCw size={13} className="text-cyan-400 animate-spin" />,
+            },
+            crashed: {
+              border: "border-rose-500/60 bg-rose-950/20 text-rose-300 shadow-md shadow-rose-500/10",
+              dot: "bg-rose-500",
+              label: "Crashed",
+              icon: <Icons.AlertTriangle size={13} className="text-rose-400" />,
+            },
+            completed: {
+              border: "border-zinc-800 bg-[#14171d] text-zinc-300 hover:border-zinc-700",
+              dot: "bg-emerald-400",
+              label: "Done",
+              icon: <Icons.CheckCircle2 size={13} className="text-emerald-400" />,
+            },
+          }[status];
 
-        const config = statusConfig[status];
+          return (
+            <button
+              key={stepNum}
+              disabled={!hasCheckpoint && !isRunning}
+              onClick={() => onSelect(stepNum)}
+              className={`flex flex-col justify-between p-3 rounded-lg border text-left transition-all ${
+                config.border
+              } ${
+                isSelected
+                  ? "ring-2 ring-cyan-400 border-cyan-400 bg-zinc-900 shadow-lg z-10"
+                  : hasCheckpoint
+                  ? "cursor-pointer hover:bg-zinc-850"
+                  : "opacity-45 cursor-not-allowed"
+              }`}
+            >
+              <div className="flex items-center justify-between w-full mb-1">
+                {config.icon}
+                <span className={`text-[10px] font-medium px-1.5 py-0.2 rounded border ${
+                  status === "completed" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" :
+                  status === "crashed" ? "bg-rose-500/10 text-rose-400 border-rose-500/20" :
+                  status === "running" ? "bg-cyan-500/10 text-cyan-400 border-cyan-500/20" :
+                  "bg-zinc-800/40 text-zinc-500 border-zinc-700/30"
+                }`}>
+                  {config.label}
+                </span>
+              </div>
 
-        return (
-          <button
-            key={stepNum}
-            disabled={!hasCheckpoint}
-            onClick={() => onSelect(stepNum)}
-            className={`flex flex-col items-start justify-between p-2 h-14 border border-l-4 text-left transition-all font-mono rounded-sm select-none ${
-              config.border
-            } ${config.borderLeft} ${config.bg} ${
-              isSelected
-                ? "ring-1 ring-cyan-500 border-cyan-500 z-10"
-                : hasCheckpoint
-                ? "hover:bg-zinc-800/40 cursor-pointer"
-                : "opacity-50 cursor-not-allowed"
-            }`}
-          >
-            <div className="flex items-center justify-between w-full">
-              <span className={`text-[10px] font-bold ${isSelected ? "text-cyan-400" : "text-zinc-400"}`}>
-                STEP_{String(stepNum).padStart(2, "0")}
-              </span>
-              {isSelected && <span className="w-1.5 h-1.5 bg-cyan-400 rounded-sm" />}
-            </div>
-            <span className={`text-[9px] font-semibold tracking-wider ${config.text}`}>
-              {config.label}
-            </span>
-          </button>
-        );
-      })}
+              <div>
+                <div className={`text-xs font-semibold truncate ${isSelected ? "text-zinc-100" : "text-zinc-300"}`}>
+                  {meta?.shortName || `Step ${stepNum}`}
+                </div>
+                <div className="text-[10px] text-zinc-500 font-mono truncate mt-0.5">
+                  {meta?.tool}
+                </div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

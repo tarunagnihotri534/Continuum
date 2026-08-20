@@ -5,6 +5,8 @@ export { createSQLiteStorage } from "./storage.js";
 export {
   saveCheckpoint,
   getCheckpoints,
+  deleteCheckpoints,
+  listAllSessions,
   getLatestCheckpoint,
   resumeFrom,
   withCheckpoint,

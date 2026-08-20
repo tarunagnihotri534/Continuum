@@ -10,6 +10,8 @@ export interface Storage {
   save(checkpoint: AgentCheckpoint): void;
   getAll(sessionId: string): AgentCheckpoint[];
   getLatest(sessionId: string): AgentCheckpoint | null;
+  deleteSession?(sessionId: string): void;
+  listSessions?(): Array<{ sessionId: string; count: number; lastUpdated: string; lastStatus: string }>;
 }
 
 // ------------------------------------------------------------------
@@ -37,6 +39,13 @@ type Row = {
   agent_state: string;
   conversation: string;
   last_output: string;
+};
+
+type SessionSummaryRow = {
+  session_id: string;
+  count: number;
+  last_updated: string;
+  last_status: string;
 };
 
 function rowToCheckpoint(row: Row): AgentCheckpoint {
@@ -75,6 +84,21 @@ export function createSQLiteStorage(dbPath?: string): Storage {
     "SELECT * FROM checkpoints WHERE session_id = ? ORDER BY step_number DESC LIMIT 1"
   );
 
+  const deleteBySession = db.prepare(
+    "DELETE FROM checkpoints WHERE session_id = ?"
+  );
+
+  const selectSessions = db.prepare(`
+    SELECT 
+      session_id,
+      COUNT(*) as count,
+      MAX(timestamp) as last_updated,
+      (SELECT status FROM checkpoints c2 WHERE c2.session_id = c1.session_id ORDER BY step_number DESC LIMIT 1) as last_status
+    FROM checkpoints c1
+    GROUP BY session_id
+    ORDER BY last_updated DESC
+  `);
+
   return {
     save(checkpoint: AgentCheckpoint): void {
       insert.run({
@@ -95,6 +119,20 @@ export function createSQLiteStorage(dbPath?: string): Storage {
     getLatest(sessionId: string): AgentCheckpoint | null {
       const row = selectLatest.get(sessionId) as Row | undefined;
       return row ? rowToCheckpoint(row) : null;
+    },
+
+    deleteSession(sessionId: string): void {
+      deleteBySession.run(sessionId);
+    },
+
+    listSessions(): Array<{ sessionId: string; count: number; lastUpdated: string; lastStatus: string }> {
+      const rows = selectSessions.all() as SessionSummaryRow[];
+      return rows.map((r) => ({
+        sessionId: r.session_id,
+        count: Number(r.count),
+        lastUpdated: r.last_updated,
+        lastStatus: r.last_status,
+      }));
     },
   };
 }

@@ -40,6 +40,17 @@ export function createSQLiteStorage(dbPath) {
     insert.setAllowBareNamedParameters(true);
     const selectAll = db.prepare("SELECT * FROM checkpoints WHERE session_id = ? ORDER BY step_number ASC");
     const selectLatest = db.prepare("SELECT * FROM checkpoints WHERE session_id = ? ORDER BY step_number DESC LIMIT 1");
+    const deleteBySession = db.prepare("DELETE FROM checkpoints WHERE session_id = ?");
+    const selectSessions = db.prepare(`
+    SELECT 
+      session_id,
+      COUNT(*) as count,
+      MAX(timestamp) as last_updated,
+      (SELECT status FROM checkpoints c2 WHERE c2.session_id = c1.session_id ORDER BY step_number DESC LIMIT 1) as last_status
+    FROM checkpoints c1
+    GROUP BY session_id
+    ORDER BY last_updated DESC
+  `);
     return {
         save(checkpoint) {
             insert.run({
@@ -58,6 +69,18 @@ export function createSQLiteStorage(dbPath) {
         getLatest(sessionId) {
             const row = selectLatest.get(sessionId);
             return row ? rowToCheckpoint(row) : null;
+        },
+        deleteSession(sessionId) {
+            deleteBySession.run(sessionId);
+        },
+        listSessions() {
+            const rows = selectSessions.all();
+            return rows.map((r) => ({
+                sessionId: r.session_id,
+                count: Number(r.count),
+                lastUpdated: r.last_updated,
+                lastStatus: r.last_status,
+            }));
         },
     };
 }

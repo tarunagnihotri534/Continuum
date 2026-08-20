@@ -7,12 +7,20 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      colors: {
+        brand: {
+          orange: "#FF5500",
+          orangeLight: "#FF6B1A",
+          orangeDark: "#CC4400",
+          bgDark: "#0d0c0b",
+          cardDark: "#161413",
+          borderDark: "#282320",
+        },
+      },
       fontFamily: {
+        display: ["Bricolage Grotesque", "Space Grotesk", "sans-serif"],
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "monospace"],
-      },
-      animation: {
-        "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
       },
     },
   },

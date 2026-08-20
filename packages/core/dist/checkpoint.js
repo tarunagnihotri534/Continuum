@@ -21,6 +21,19 @@ export async function saveCheckpoint(checkpoint) {
 export async function getCheckpoints(sessionId) {
     return getStorage().getAll(sessionId);
 }
+export async function deleteCheckpoints(sessionId) {
+    const storage = getStorage();
+    if (storage.deleteSession) {
+        storage.deleteSession(sessionId);
+    }
+}
+export async function listAllSessions() {
+    const storage = getStorage();
+    if (storage.listSessions) {
+        return storage.listSessions();
+    }
+    return [];
+}
 export async function getLatestCheckpoint(sessionId) {
     return getStorage().getLatest(sessionId);
 }

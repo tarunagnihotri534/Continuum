@@ -65,3 +65,22 @@ export async function POST(
     return NextResponse.json({ crashed: true, message });
   }
 }
+
+export async function DELETE(
+  _req: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  const sessionId = params.id?.trim();
+  if (!sessionId) {
+    return NextResponse.json({ error: "Missing session id" }, { status: 400 });
+  }
+
+  try {
+    const { deleteCheckpoints } = await import("@recoverpoint/core");
+    await deleteCheckpoints(sessionId);
+    return NextResponse.json({ success: true, message: `Session ${sessionId} cleared` });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err);
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
+}

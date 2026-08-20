@@ -4,6 +4,13 @@ import type { Storage } from "./storage.js";
 export declare function setStorage(storage: Storage): void;
 export declare function saveCheckpoint(checkpoint: AgentCheckpoint): Promise<void>;
 export declare function getCheckpoints(sessionId: string): Promise<AgentCheckpoint[]>;
+export declare function deleteCheckpoints(sessionId: string): Promise<void>;
+export declare function listAllSessions(): Promise<Array<{
+    sessionId: string;
+    count: number;
+    lastUpdated: string;
+    lastStatus: string;
+}>>;
 export declare function getLatestCheckpoint(sessionId: string): Promise<AgentCheckpoint | null>;
 export declare function resumeFrom(sessionId: string, stepNumber: number): Promise<AgentCheckpoint>;
 /**

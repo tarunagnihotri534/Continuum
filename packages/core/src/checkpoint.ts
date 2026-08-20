@@ -30,6 +30,21 @@ export async function getCheckpoints(sessionId: string): Promise<AgentCheckpoint
   return getStorage().getAll(sessionId);
 }
 
+export async function deleteCheckpoints(sessionId: string): Promise<void> {
+  const storage = getStorage();
+  if (storage.deleteSession) {
+    storage.deleteSession(sessionId);
+  }
+}
+
+export async function listAllSessions(): Promise<Array<{ sessionId: string; count: number; lastUpdated: string; lastStatus: string }>> {
+  const storage = getStorage();
+  if (storage.listSessions) {
+    return storage.listSessions();
+  }
+  return [];
+}
+
 export async function getLatestCheckpoint(sessionId: string): Promise<AgentCheckpoint | null> {
   return getStorage().getLatest(sessionId);
 }
